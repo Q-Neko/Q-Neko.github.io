@@ -12,7 +12,6 @@ const { lang, results } = Astro.props;
 const t = useTranslations(lang);
 
 const PAGE_SIZE = 6;
-const PDF_BASE = "/files/results/";
 const gridId = "results-grid";
 const isEmpty = results.length === 0;
 
@@ -57,7 +56,7 @@ const filters: { key: FilterKey; label: string }[] = FILTER_KEYS.map(k => ({
                     {results.map((entry, idx) => (
                         <EntryCard
                             title={entry.data.title}
-                            href={`${PDF_BASE}${entry.data.pdf}`}
+                            href={entry.data.href}
                             target="_blank"
                             meta={t.pageContent.results.filters[entry.data.type]}
                             image={entry.data.image}

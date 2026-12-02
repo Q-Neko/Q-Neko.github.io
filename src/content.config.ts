@@ -57,13 +57,24 @@ const results = defineCollection({
     pattern: '{en,ja}/**/*.json',
     generateId: ({ entry }) => entry.replace(/\.[^./]+$/, ""),
   }),
+  // Each result points at either a local PDF (`pdf`, a filename in
+  // `public/files/results/`) or an external page (`url`). `href` is derived
+  // so pages don't need to know which one was used.
   schema: z.object({
     title: z.string(),
     type: z.enum(RESULT_TYPES),
     date: z.coerce.date(),
-    pdf: z.string(),
+    pdf: z.string().optional(),
+    url: z.string().url().optional(),
     image: z.string().optional(),
-  }),
+  })
+    .refine((d) => !!d.pdf !== !!d.url, {
+      message: 'Set exactly one of "pdf" or "url"',
+    })
+    .transform((d) => ({
+      ...d,
+      href: d.pdf ? `/files/results/${d.pdf}` : d.url!,
+    })),
 });
 
 const partners = defineCollection({

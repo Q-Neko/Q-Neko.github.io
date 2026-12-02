@@ -12,7 +12,7 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props;
-const pdfUrl = `/files/results/${entry.data.pdf}`;
+const href = entry.data.href;
 ---
 <!doctype html>
 <html lang="ja">
@@ -20,13 +20,13 @@ const pdfUrl = `/files/results/${entry.data.pdf}`;
   <meta charset="utf-8" />
   <meta name="robots" content="noindex" />
   <title>{entry.data.title}</title>
-  <meta http-equiv="refresh" content={`0; url=${pdfUrl}`} />
-  <link rel="canonical" href={pdfUrl} />
+  <meta http-equiv="refresh" content={`0; url=${href}`} />
+  <link rel="canonical" href={href} />
 </head>
 <body>
   <main data-pagefind-meta={`type:${entry.data.type}`}>
     <h1>{entry.data.title}</h1>
-    <p><a href={pdfUrl}>{entry.data.title}</a></p>
+    <p><a href={href}>{entry.data.title}</a></p>
   </main>
 </body>
 </html>
