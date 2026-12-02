@@ -101,7 +101,7 @@ src/
 │   ├── events.astro
 │   ├── events/[slug].astro
 │   ├── results.astro
-│   ├── results/[slug].astro      # per-item PDF landing pages (also Pagefind search records)
+│   ├── results/[slug].astro      # per-item PDF/link landing pages (also Pagefind search records)
 │   ├── media.astro
 │   ├── media/[slug].astro        # per-item landing pages so media entries appear individually in search
 │   ├── newsletter.astro
@@ -202,7 +202,7 @@ image: "/placeholder-news.svg" # optional
 
 ### Results
 
-JSON files in `src/content/results/{en,ja}/`. Each entry points at a PDF that lives under `public/files/results/`:
+JSON files in `src/content/results/{en,ja}/`. Each entry points at either a PDF that lives under `public/files/results/` (`pdf`) or an external link (`url`):
 
 ```json
 {
@@ -212,6 +212,17 @@ JSON files in `src/content/results/{en,ja}/`. Each entry points at a PDF that li
   "pdf": "d1.1-collaboration-plan.pdf"
 }
 ```
+
+```json
+{
+  "title": "q-neko-qec framework",
+  "type": "software",
+  "date": "2028-03-01",
+  "url": "https://github.com/example/q-neko-qec"
+}
+```
+
+Set exactly one of `pdf` or `url`; the build fails if both or neither are present. `pdf` is just the filename (`/files/results/` is prefixed automatically). The schema derives an `href` from whichever is set, so pages link to `entry.data.href`.
 
 `type` must be one of: `deliverable`, `milestone`, `publication`, `software`, `presentation`, `poster`. The card meta label is the localized version of this type pulled from `t.pageContent.results.filters[type]`. `image` is optional.
 
@@ -308,7 +319,7 @@ The search UI lives at [/search](src/pages/search/index.astro) (and `/ja/search`
 
 **Per-item landing pages.** Because each page is one result, content that lives entirely inside one page (PDF results, media articles) needs its own thin URL to appear as an individual search result. Two routes generate one `noindex` redirect page per entry, each carrying Pagefind metadata:
 
-- [results/[slug].astro](src/pages/results/[slug].astro) — one page per result, redirecting to its PDF.
+- [results/[slug].astro](src/pages/results/[slug].astro) — one page per result, redirecting to its PDF or external link.
 - [media/[slug].astro](src/pages/media/[slug].astro) — one page per press release / media-coverage item, redirecting to the external article.
 
 Each has a `ja/` twin so the items land in both language indexes. Adding a result or media item therefore makes it individually searchable automatically — no extra step.
